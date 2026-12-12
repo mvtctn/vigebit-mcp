@@ -1,0 +1,14 @@
+---
+description: Best practices when building, configuring, and deploying web apps on Vigebit (Next.js, Vite, static HTML, PostgreSQL, VibeDB, .vault secrets)
+globs: ["**/*"]
+alwaysApply: false
+---
+
+# Vigebit Engineering Rules
+
+- **Next.js Standalone**: Set `output: "standalone"` in `next.config.*` so Artifact-First local builds deploy with zero server build CPU.
+- **Zero-Leak Secrets**: Never hardcode API keys or `DATABASE_URL` in client bundles or git. Store secrets via `vibegit_env_set` (encrypted AES-256-GCM `.vault`).
+- **Database Choice**:
+  - For static / single-file HTML / SPA apps, use `window.VibeDB` (backed by PostgreSQL) and create tables via `vibegit_db_create_table`.
+  - For Next.js / Node server apps, read the auto-injected `DATABASE_URL` PostgreSQL connection string.
+- **Safety Guardrails**: Always run `vibegit_doctor` before `vibegit_deploy`. Never run destructive DB actions (`DROP`, `DELETE`, `TRUNCATE`) or `vibegit_rollback` without explicit user approval.

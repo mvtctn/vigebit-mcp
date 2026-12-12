@@ -2,7 +2,7 @@
   "mcpServers": {
     "vigebit": {
       "command": "npx",
-      "args": ["-y", "vigebit-mcp"]
+      "args": ["-y", "vigebit", "mcp"]
     }
   }
 }

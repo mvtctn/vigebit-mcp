@@ -1036,6 +1036,17 @@ async function cmdInit(args) {
   }
 
   if (enableCi) {
+    const SAFE_CI_IDENT = /^[a-z0-9][a-z0-9._-]{0,63}$/i;
+    const SAFE_CI_DIR = /^(?!-)(?!.*\.\.)[a-zA-Z0-9._/-]{1,120}$/;
+    if (!SAFE_CI_IDENT.test(ownerHandle) || !SAFE_CI_IDENT.test(projectSlug) || !SAFE_CI_DIR.test(targetDir)) {
+      console.error(
+        L(
+          '✖ Invalid ownerHandle, projectSlug, or targetDir for --ci workflow generation (only letters, digits, ".", "_", "-", and safe relative paths are allowed).',
+          '✖ ownerHandle, projectSlug hoặc targetDir không hợp lệ để tạo workflow --ci (chỉ cho phép chữ, số, ".", "_", "-" và đường dẫn tương đối an toàn).',
+        ),
+      );
+      process.exit(1);
+    }
     const workflowDir = path.join(CWD, '.github', 'workflows');
     const workflowFile = path.join(workflowDir, 'vibegit-deploy.yml');
     fs.mkdirSync(workflowDir, { recursive: true });
@@ -1060,17 +1071,21 @@ jobs:
 
       - name: Install & Build on GitHub Runner (0% CPU VPS)
         run: |
-          if [ -f package-lock.json ]; then npm ci || { echo \"package-lock.json không khớp package.json -> chạy npm install\"; npm install; }; elif [ -f package.json ]; then npm install; fi
+          if [ -f package-lock.json ]; then npm ci || { echo "package-lock.json không khớp package.json -> chạy npm install"; npm install; }; elif [ -f package.json ]; then npm install; fi
           if [ -f package.json ] && node -e "const p=require('./package.json'); process.exit(p.scripts?.build ? 0 : 1)"; then npm run build; fi
 
       - name: Ship Pre-built Artifact + SQL to VibeGit
         env:
           VIBEGIT_TOKEN: \${{ secrets.VIBEGIT_TOKEN }}
           VIBEGIT_API_URL: \${{ secrets.VIBEGIT_API_URL || '${DEFAULT_API}' }}
+          VIBEGIT_OWNER: '${ownerHandle}'
+          VIBEGIT_PROJECT: '${projectSlug}'
+          VIBEGIT_DIR: '${targetDir}'
+          COMMIT_MSG: \${{ github.event.head_commit.message || 'GitHub Actions artifact deploy' }}
         run: |
           node scripts/vgit-cli.mjs login --token "$VIBEGIT_TOKEN"
-          node scripts/vgit-cli.mjs init ${ownerHandle} ${projectSlug} ${targetDir}
-          node scripts/vgit-cli.mjs commit -m "\${{ github.event.head_commit.message || 'GitHub Actions artifact deploy' }}"
+          node scripts/vgit-cli.mjs init "$VIBEGIT_OWNER" "$VIBEGIT_PROJECT" "$VIBEGIT_DIR"
+          node scripts/vgit-cli.mjs commit -m "$COMMIT_MSG"
           node scripts/vgit-cli.mjs push
 `;
     fs.writeFileSync(workflowFile, yml, 'utf8');

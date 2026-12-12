@@ -24,7 +24,7 @@ startCommand:
       if (config.vgitLang) env.VGIT_LANG = config.vgitLang;
       return {
         command: 'npx',
-        args: ['-y', 'vigebit-mcp'],
+        args: ['-y', 'vigebit', 'mcp'],
         env
       };
     }

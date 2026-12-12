@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Dedicated MCP stdio entry point for `npx -y vigebit-mcp`.
+ * Dedicated MCP stdio entry point (invoked via `npx -y vigebit mcp` or installed `vigebit-mcp` bin).
  * Prepends `mcp` to process.argv so AI coding agents (Claude Code, Cursor, Codex, Antigravity)
  * can connect with zero local installation.
  */

@@ -39,7 +39,7 @@ Or add directly to your MCP JSON configuration:
   "mcpServers": {
     "vigebit": {
       "command": "npx",
-      "args": ["-y", "vigebit-mcp"]
+      "args": ["-y", "vigebit", "mcp"]
     }
   }
 }

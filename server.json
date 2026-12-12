@@ -1,0 +1,39 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.vigebit/mcp",
+  "title": "Vigebit MCP Server",
+  "description": "Deploy Next.js & static apps, manage PostgreSQL/VibeDB tables, encrypted .vault secrets, logs, and rollbacks directly from AI coding agents.",
+  "websiteUrl": "https://vigebit.com/guide/mcp",
+  "repository": {
+    "url": "https://github.com/mvtctn/vigebit-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "vigebit",
+      "version": "0.1.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [],
+      "environmentVariables": [
+        {
+          "name": "VIBEGIT_TOKEN",
+          "description": "Optional Vigebit API token for headless/CI environments (leave empty to use browser login from `npx vigebit login --web`).",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "VGIT_LANG",
+          "description": "Response language for MCP tool outputs (`en` default, or `vi`).",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}

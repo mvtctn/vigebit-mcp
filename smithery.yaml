@@ -1,0 +1,30 @@
+# Smithery configuration file: https://smithery.ai/docs/build/publish
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required: []
+    properties:
+      vibegitToken:
+        type: string
+        title: Vigebit API Token (optional)
+        description: Optional Vigebit session/API token. Leave blank if you already signed in locally via `npx vigebit login --web`.
+      vgitLang:
+        type: string
+        enum:
+          - en
+          - vi
+        default: en
+        title: Response Language
+        description: Language for MCP tool replies (`en` or `vi`).
+  commandFunction: |
+    (config) => {
+      const env = {};
+      if (config.vibegitToken) env.VIBEGIT_TOKEN = config.vibegitToken;
+      if (config.vgitLang) env.VGIT_LANG = config.vgitLang;
+      return {
+        command: 'npx',
+        args: ['-y', 'vigebit-mcp'],
+        env
+      };
+    }

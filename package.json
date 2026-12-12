@@ -1,0 +1,53 @@
+{
+  "name": "vigebit",
+  "version": "0.1.0",
+  "mcpName": "com.vigebit/mcp",
+  "description": "Vigebit CLI & MCP server — Artifact-First deployment, encrypted .vault, PostgreSQL & VibeDB, VibeAuth, and VibeFiles for AI coding agents.",
+  "author": "Vigebit <support@vigebit.com>",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://vigebit.com",
+  "bugs": {
+    "url": "https://vigebit.com/support"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mvtctn/vigebit-mcp.git"
+  },
+  "keywords": [
+    "vigebit",
+    "vgit",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "deploy",
+    "vibecoding",
+    "claude-code",
+    "cursor",
+    "antigravity",
+    "nextjs",
+    "postgresql",
+    "paas"
+  ],
+  "bin": {
+    "vigebit": "./bin/vigebit.mjs",
+    "vgit": "./bin/vigebit.mjs",
+    "vigebit-mcp": "./bin/vigebit-mcp.mjs"
+  },
+  "files": [
+    "bin/",
+    "dist/",
+    "README.md",
+    "LICENSE",
+    "server.json"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node ./bin/vigebit-mcp.mjs"
+  }
+}

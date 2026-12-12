@@ -1,6 +1,14 @@
 # vigebit — Official Vigebit CLI & MCP Server
 
+[![Vigebit MCP Server](https://glama.ai/mcp/servers/mvtctn/vigebit-mcp/badges/score.svg)](https://glama.ai/mcp/servers/mvtctn/vigebit-mcp)
+
 Deploy full-stack **Next.js** and **static/SPA** apps straight from your terminal or AI coding agent (**Antigravity, Claude Code, Cursor, Windsurf, Codex**) with **Artifact-First builds** (0 server build minutes), **encrypted `.vault`**, **PostgreSQL & PostgreSQL-backed VibeDB** (unified plan quota up to 10 GB), **VibeAuth** zero-config end-user login, **VibeFiles**, and **20 native MCP tools** with auto-backup & `AI / MCP` audit logging.
+
+## Try Online on Glama
+
+View the official [Vigebit MCP Server listing on Glama](https://glama.ai/mcp/servers/mvtctn/vigebit-mcp) to:
+- Browse all 20 built-in tools and inspect the server's quality & security score
+- Test the server directly in your browser using [Glama MCP Inspector](https://glama.ai/mcp/inspector)
 
 ## Quick Start
 

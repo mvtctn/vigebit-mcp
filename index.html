@@ -1,0 +1,1139 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vigebit â€” Artifact-First Deploy for AI Apps</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-alt: #fafafa;
+      --bg-card: #ffffff;
+      --bg-code: #f5f5f5;
+      --text: #171717;
+      --muted: #666666;
+      --border: #eaeaea;
+      --blue: #0070f3;
+      --purple: #7928ca;
+      --pink: #ff0080;
+      --cyan: #00dfd8;
+      --green: #1f883d;
+      --rose: #e11d48;
+      --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    html.dark {
+      --bg: #000000;
+      --bg-alt: #0a0a0a;
+      --bg-card: #000000;
+      --bg-code: #171717;
+      --text: #ededed;
+      --muted: #a1a1a1;
+      --border: #262626;
+      --green: #3fb950;
+      --rose: #fb7185;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    code, pre { font-family: var(--mono); }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+
+    html.dark .navbar {
+      background: rgba(0, 0, 0, 0.82);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 60px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: #171717;
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+
+    html.dark .brand-mark {
+      background: #ededed;
+      color: #0a0a0a;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    @media (max-width: 780px) {
+      .nav-links { display: none; }
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-group {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      background: var(--bg-alt);
+    }
+
+    .pill-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .pill-btn.active {
+      background: var(--bg-card);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-cta {
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: #171717;
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.15s ease;
+    }
+
+    html.dark .btn-cta {
+      background: #ededed;
+      color: #0a0a0a;
+    }
+
+    .btn-cta:hover { opacity: 0.88; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      padding: 48px 0 56px;
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.6;
+      background-image:
+        linear-gradient(to right, rgba(128, 128, 128, 0.1) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(128, 128, 128, 0.1) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    html.dark .hero-grid { opacity: 0.35; }
+
+    .hero-glow {
+      position: absolute;
+      top: -150px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 760px;
+      height: 340px;
+      border-radius: 999px;
+      background: linear-gradient(120deg, rgba(0, 112, 243, 0.15), rgba(121, 40, 202, 0.15), rgba(0, 223, 216, 0.15));
+      filter: blur(60px);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 18px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    html.dark .hero-badge {
+      background: rgba(10, 10, 10, 0.85);
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 4.8vw, 3.5rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.08;
+      max-width: 920px;
+    }
+
+    .rotating-word {
+      background: linear-gradient(90deg, var(--blue), var(--purple), var(--pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+      padding: 0.08em 0;
+      margin: -0.08em 0;
+    }
+
+    .hero-sub {
+      font-size: clamp(0.95rem, 1.5vw, 1.08rem);
+      color: var(--muted);
+      max-width: 680px;
+    }
+
+    .hero-sub strong { color: var(--text); }
+
+    .inline-code {
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--bg-code);
+      font-size: 0.86em;
+      color: var(--text);
+    }
+
+    /* MCP Quick-Install Bar */
+    .mcp-bar {
+      width: 100%;
+      max-width: 720px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .mcp-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mcp-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mcp-tab {
+      border: 1px solid var(--border);
+      background: var(--bg-alt);
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .mcp-tab.active {
+      border-color: rgba(0, 112, 243, 0.5);
+      background: rgba(0, 112, 243, 0.08);
+      color: var(--blue);
+    }
+
+    .mcp-cmd-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-code);
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      text-align: left;
+      overflow-x: auto;
+    }
+
+    .copy-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      shrink: 0;
+    }
+
+    .hero-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .hero-links a.primary-link {
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .hero-links a:hover { color: var(--blue); }
+
+    /* Vercel Terminal Card */
+    .terminal-wrap {
+      width: 100%;
+      max-width: 880px;
+      margin-top: 6px;
+      text-align: left;
+    }
+
+    .terminal-card {
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #0a0a0a;
+      color: #ededed;
+      overflow: hidden;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.16);
+    }
+
+    .terminal-bar {
+      padding: 9px 14px;
+      border-bottom: 1px solid #262626;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: #888888;
+    }
+
+    .dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot { width: 10px; height: 10px; border-radius: 999px; display: inline-block; }
+    .dot.r { background: #ff5f56; }
+    .dot.y { background: #ffbd2e; }
+    .dot.g { background: #27c93f; }
+
+    .terminal-pre {
+      padding: 16px 20px;
+      font-size: 0.82rem;
+      line-height: 1.58;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .t-ok { color: #3fb950; }
+    .t-cmd { color: #79c0ff; }
+    .t-dim { color: #8b949e; }
+
+    /* Sections */
+    .section {
+      border-bottom: 1px solid var(--border);
+      padding: 64px 0;
+    }
+
+    .section-alt { background: var(--bg-alt); }
+
+    .section-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 40px;
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: clamp(1.55rem, 3vw, 2.35rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* 3 Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      list-style: none;
+    }
+
+    @media (max-width: 860px) {
+      .steps-grid { grid-template-columns: 1fr; }
+    }
+
+    .step-card {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .step-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-alt);
+      display: grid;
+      place-items: center;
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    .step-num {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .step-card h3 { font-size: 1rem; font-weight: 600; }
+    .step-card p { font-size: 0.88rem; color: var(--muted); flex: 1; }
+
+    .step-code {
+      display: block;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--bg-code);
+      font-size: 0.78rem;
+      overflow-x: auto;
+    }
+
+    /* Pain vs Solution */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    @media (max-width: 820px) {
+      .compare-grid { grid-template-columns: 1fr; }
+    }
+
+    .compare-card {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    .compare-card.solution {
+      border-color: rgba(0, 112, 243, 0.45);
+      box-shadow: 0 6px 24px rgba(0, 112, 243, 0.06);
+    }
+
+    .compare-label {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .compare-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .compare-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .compare-list strong { color: var(--text); }
+
+    /* 8-point grid */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      list-style: none;
+    }
+
+    @media (max-width: 1024px) {
+      .why-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 580px) {
+      .why-grid { grid-template-columns: 1fr; }
+    }
+
+    .why-card {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .why-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: rgba(31, 136, 61, 0.12);
+      color: var(--green);
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+    }
+
+    .why-card h3 { font-size: 0.96rem; font-weight: 600; }
+    .why-card p { font-size: 0.85rem; color: var(--muted); }
+
+    /* CLI Highlight Banner */
+    .cli-banner {
+      border: 1px solid rgba(0, 112, 243, 0.4);
+      background: linear-gradient(90deg, rgba(0, 112, 243, 0.06), rgba(121, 40, 202, 0.06), rgba(0, 223, 216, 0.06));
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .cli-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      max-width: 780px;
+    }
+
+    .cli-badge-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: var(--blue);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: var(--mono);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 28px 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="https://vigebit.com?ref=github-pages" target="_blank" rel="noopener noreferrer">
+        <span class="brand-mark">V</span>
+        <span>Vigebit</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#preflight">Preflight Tool</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#problem-solution">Why Artifact-First</a>
+        <a href="#why-vigebit">Features</a>
+        <a href="https://vigebit.com/guide?ref=github-pages" target="_blank" rel="noopener noreferrer">Docs â†—</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme">ðŸŒ™</button>
+        <a class="btn-cta" href="https://vigebit.com/auth?tab=register&ref=github-pages" target="_blank" rel="noopener noreferrer">
+          Sign up free â†’
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-grid"></div>
+      <div class="hero-glow"></div>
+      <div class="container hero-inner">
+        <div class="hero-badge">
+          <span style="color:var(--blue)">âœ¦</span>
+          <span data-i18n="badge">Artifact-First Â· Zero-Leak .vault Â· VibeDB</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span data-i18n="heroLine1">Deploy AI Apps:</span>
+          <span class="rotating-word" id="rotatingWord">Ship in 1 Command</span>
+          <br />
+          <span data-i18n="heroLine2">0% Server Build CPU.</span>
+        </h1>
+
+        <p class="hero-sub">
+          <span data-i18n="heroSubPrefix">Your AI writes the code and builds locally. Vigebit handles instant deployment, isolated PostgreSQL schemas, and</span>
+          <strong>
+            <span data-i18n="heroSubStrong">AES-256-GCM</span>
+            <code class="inline-code">.vault</code>
+          </strong>
+        </p>
+
+        <!-- MCP Quick-Install Bar -->
+        <div class="mcp-bar">
+          <div class="mcp-top">
+            <div class="mcp-tabs">
+              <button class="mcp-tab active" data-agent="antigravity">Antigravity</button>
+              <button class="mcp-tab" data-agent="claude">Claude Code</button>
+              <button class="mcp-tab" data-agent="cursor">Cursor</button>
+              <button class="mcp-tab" data-agent="cli">vgit CLI</button>
+            </div>
+            <span style="font-size:0.75rem;color:var(--muted);" data-i18n="mcpHint">1-line setup for your AI agent</span>
+          </div>
+          <div class="mcp-cmd-row">
+            <code id="mcpCmd">npx vigebit ai --agent antigravity</code>
+            <button class="copy-btn" id="copyBtn" type="button" data-i18n="copy">Copy</button>
+          </div>
+        </div>
+
+        <div class="hero-links">
+          <a class="primary-link" href="https://vigebit.com/auth?tab=register&ref=github-pages" target="_blank" rel="noopener noreferrer" data-i18n="signUpFree">Sign up free</a>
+          <span>Â·</span>
+          <a class="primary-link" href="https://vigebit.com/auth?tab=login&ref=github-pages" target="_blank" rel="noopener noreferrer" data-i18n="signIn">Sign in</a>
+          <span>Â·</span>
+          <a href="https://vigebit.com/guide/mcp?ref=github-pages" target="_blank" rel="noopener noreferrer" data-i18n="guide5Steps">5-step MCP Guide â†—</a>
+        </div>
+
+        <!-- Interactive Terminal Preview -->
+        <div class="terminal-wrap">
+          <div class="terminal-card">
+            <div class="terminal-bar">
+              <div class="dots">
+                <span class="dot r"></span>
+                <span class="dot y"></span>
+                <span class="dot g"></span>
+                <span style="margin-left:8px;">vgit-cli â€” interactive deploy simulator</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <button class="mcp-tab active" data-sim="nextjs" style="padding:2px 8px;font-size:0.7rem;">Next.js</button>
+                <button class="mcp-tab" data-sim="static" style="padding:2px 8px;font-size:0.7rem;">Static + VibeDB</button>
+                <button class="mcp-tab" data-sim="sql" style="padding:2px 8px;font-size:0.7rem;">SQL Migration</button>
+                <button class="copy-btn" id="runSimBtn" type="button" style="background:#0070f3;color:#fff;border-color:#0070f3;padding:2px 10px;">â–¶ Run</button>
+              </div>
+            </div>
+            <pre class="terminal-pre" id="simTerminal"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE PREFLIGHT & SECRET SCANNER TOOL -->
+    <section id="preflight" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow" style="color:var(--purple);">Interactive Playground</div>
+          <h2 class="section-title">Test Vigebit Preflight &amp; Zero-Leak Scanner</h2>
+          <p class="section-sub">Paste any <code class="inline-code">.env</code>, <code class="inline-code">next.config</code>, or frontend fetch snippetâ€”runs 100% locally in your browser.</p>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-card" style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+              <span class="compare-label" style="margin:0;color:var(--text);">1. Sample or Paste Code / .env</span>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                <button class="mcp-tab active" data-preset="leaky" type="button">Leaky AI App âŒ</button>
+                <button class="mcp-tab" data-preset="nextjs" type="button">Next.js Config</button>
+                <button class="mcp-tab" data-preset="clean" type="button">Zero-Leak âœ“</button>
+              </div>
+            </div>
+            <textarea id="scannerInput" rows="9" spellcheck="false" style="width:100%;border:1px solid var(--border);border-radius:10px;background:var(--bg-code);color:var(--text);font-family:var(--mono);font-size:0.8rem;padding:12px;resize:vertical;line-height:1.55;"></textarea>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+              <span style="font-size:0.76rem;color:var(--muted);">Client-side only Â· Nothing is uploaded</span>
+              <button class="btn-cta" id="scanBtn" type="button" style="border:0;cursor:pointer;">Run Preflight Check â†’</button>
+            </div>
+          </div>
+
+          <div class="compare-card solution" style="display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <span class="compare-label" style="margin:0;color:var(--blue);">2. Preflight Report</span>
+              <span id="scanScoreBadge" style="font-family:var(--mono);font-size:0.78rem;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(0,112,243,0.1);color:var(--blue);"></span>
+            </div>
+            <ul class="compare-list" id="scanResults"></ul>
+            <div style="margin-top:auto;padding-top:8px;border-top:1px solid var(--border);">
+              <div style="font-size:0.75rem;color:var(--muted);margin-bottom:6px;font-family:var(--mono);">Recommended Vigebit Fix / Deploy Command:</div>
+              <div class="mcp-cmd-row">
+                <code id="scanFixCmd"></code>
+                <button class="copy-btn" id="copyFixBtn" type="button">Copy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS: 3 STEPS -->
+    <section id="how-it-works" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow" style="color:var(--blue);" data-i18n="howEyebrow">How it works</div>
+          <h2 class="section-title" data-i18n="howTitle">From AI prompt to live HTTPS URL in 3 steps</h2>
+          <p class="section-sub" data-i18n="howSub">No Dockerfile headaches, no remote build queues, no leaked .env files.</p>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <div class="step-top">
+              <div class="step-icon">ðŸ¤–</div>
+              <span class="step-num">01</span>
+            </div>
+            <h3 data-i18n="how1Title">Tell your AI Agent</h3>
+            <p data-i18n="how1Desc">Ask Antigravity, Claude Code, or Cursor to run vgit deploy. It checks health, secrets, and SQL automatically.</p>
+            <code class="step-code">vgit deploy</code>
+          </li>
+          <li class="step-card">
+            <div class="step-top">
+              <div class="step-icon">ðŸ”¨</div>
+              <span class="step-num">02</span>
+            </div>
+            <h3 data-i18n="how2Title">Build &amp; Scan Locally</h3>
+            <p data-i18n="how2Desc">Compilation runs on your machine. Secret scanner &amp; SQL Preflight verify everything before upload.</p>
+            <code class="step-code">build â†’ artifact.zip</code>
+          </li>
+          <li class="step-card">
+            <div class="step-top">
+              <div class="step-icon">ðŸ”—</div>
+              <span class="step-num">03</span>
+            </div>
+            <h3 data-i18n="how3Title">Live SSL &amp; Isolated DB</h3>
+            <p data-i18n="how3Desc">Vigebit serves the artifact, runs idempotent SQL migrations with backup, and issues automatic SSL.</p>
+            <code class="step-code">https://&lt;app&gt;.vigebit.app</code>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- PAIN VS SOLUTION -->
+    <section id="problem-solution" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow" style="color:var(--blue);" data-i18n="probEyebrow">The Last 15% Wall</div>
+          <h2 class="section-title" data-i18n="probTitle">Why deploying AI-built apps usually breaks</h2>
+          <p class="section-sub" data-i18n="probSub">AI generates the code in minutesâ€”then deployment stalls on infrastructure.</p>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-card">
+            <div class="compare-label" style="color:var(--rose);" data-i18n="painLabel">âš  Traditional VPS / PaaS Pain</div>
+            <ul class="compare-list">
+              <li><span style="color:var(--rose);font-weight:700;">âœ•</span><span><strong data-i18n="pain1T">Server OOM during build:</strong> <span data-i18n="pain1D">Running npm run build on cheap VPS freezes memory and crashes live apps.</span></span></li>
+              <li><span style="color:var(--rose);font-weight:700;">âœ•</span><span><strong data-i18n="pain2T">Broken SQL migrations:</strong> <span data-i18n="pain2D">Manual psql edits cause schema drift or accidental data loss on updates.</span></span></li>
+              <li><span style="color:var(--rose);font-weight:700;">âœ•</span><span><strong data-i18n="pain3T">Exposed API keys:</strong> <span data-i18n="pain3D">AI agents often put OpenAI/Gemini/PayOS keys into NEXT_PUBLIC_* or client JS.</span></span></li>
+            </ul>
+          </div>
+
+          <div class="compare-card solution">
+            <div class="compare-label" style="color:var(--blue);" data-i18n="solLabel">âœ“ The Vigebit Solution</div>
+            <ul class="compare-list">
+              <li><span style="color:var(--green);font-weight:700;">âœ“</span><span><strong data-i18n="sol1T">Artifact-First Deploy:</strong> <span data-i18n="sol1D">Build once locally with vgit commit, deploy cleanly with 0% server build CPU.</span></span></li>
+              <li><span style="color:var(--green);font-weight:700;">âœ“</span><span><strong data-i18n="sol2T">Idempotent SQL + Backup:</strong> <span data-i18n="sol2D">SHA-256 migration tracking, pre-migration snapshot, and 1-click rollback.</span></span></li>
+              <li><span style="color:var(--green);font-weight:700;">âœ“</span><span><strong data-i18n="sol3T">Zero-Leak .vault Proxy:</strong> <span data-i18n="sol3D">AES-256-GCM encrypted secrets injected server-side via {{SECRET_NAME}}.</span></span></li>
+              <li><span style="color:var(--green);font-weight:700;">âœ“</span><span><strong data-i18n="sol4T">Custom Domains &amp; Previews:</strong> <span data-i18n="sol4D">Instant *.vigebit.app SSL plus shareable commit preview links.</span></span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY VIGEBIT: 8 POINTS -->
+    <section id="why-vigebit" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow" style="color:var(--green);" data-i18n="whyEyebrow">Why Vigebit</div>
+          <h2 class="section-title" data-i18n="whyTitle">Built from the ground up for AI-assisted shipping</h2>
+        </div>
+
+        <ul class="why-grid">
+          <li class="why-card">
+            <div class="why-icon">ðŸ¤–</div>
+            <h3 data-i18n="w1T">AI-Agent Native</h3>
+            <p data-i18n="w1D">Drop-in VIBEGIT.md &amp; MCP tools so your coding agent handles deploy and logs.</p>
+          </li>
+          <li class="why-card">
+            <div class="why-icon">âš¡</div>
+            <h3 data-i18n="w2T">0% Build CPU</h3>
+            <p data-i18n="w2D">Ship compiled Next.js standalone or static artifacts under 35 MB in seconds.</p>
+          </li>
+          <li class="why-card">
+            <div class="why-icon">ðŸ—„ï¸</div>
+            <h3 data-i18n="w3T">VibeDB &amp; Postgres</h3>
+            <p data-i18n="w3D">Isolated schema per app plus instant window.VibeDB SDK for static frontends.</p>
+          </li>
+          <li class="why-card">
+            <div class="why-icon">ðŸ”</div>
+            <h3 data-i18n="w4T">AES-256-GCM .vault</h3>
+            <p data-i18n="w4D">Automatic secret scanner blocks leaked keys and routes APIs via Zero-Leak proxy.</p>
+          </li>
+          <li class="why-card">
+            <div class="why-icon">â†©ï¸</div>
+            <h3 data-i18n="w5T">1-Click Rollback</h3>
+            <p data-i18n="w5D">Every push keeps versioned artifact snapshots for instant recovery.</p>
+          </li>
+          <li class="why-card">
+            <div class="why-icon">ðŸ’¬</div>
+            <h3 data-i18n="w6T">Commit Previews</h3>
+            <p data-i18n="w6D">Shareable preview URLs with inline guest feedback for every build.</p>
+          </li>
+          <li class="why-card">
+            <div class="why-icon">ðŸ§©</div>
+            <h3 data-i18n="w7T">Starter Templates</h3>
+            <p data-i18n="w7D">Scaffold production-ready Next.js, SaaS, and AI apps in one command.</p>
+          </li>
+          <li class="why-card">
+            <div class="why-icon">ðŸ›¡ï¸</div>
+            <h3 data-i18n="w8T">Preflight Doctor</h3>
+            <p data-i18n="w8D">Automated pre-deploy checks catch port, runtime, and SQL issues early.</p>
+          </li>
+        </ul>
+
+        <!-- CLI Highlight Banner -->
+        <div class="cli-banner" style="margin-top:32px;">
+          <div class="cli-left">
+            <div class="cli-badge-icon">&gt;_</div>
+            <div>
+              <div class="eyebrow" style="color:var(--blue);margin-bottom:4px;" data-i18n="cliEyebrow">AI Agent Command Sync</div>
+              <h3 style="font-size:1.05rem;font-weight:600;margin-bottom:4px;" data-i18n="cliTitle">Sync directly from your AI coding workspace</h3>
+              <p style="font-size:0.86rem;color:var(--muted);" data-i18n="cliDesc">
+                Works inside Antigravity, Claude Code, and Cursor with vgit commit, vgit push, and encrypted .vault management.
+              </p>
+            </div>
+          </div>
+          <a class="btn-cta" href="https://vigebit.com?ref=github-pages" target="_blank" rel="noopener noreferrer" data-i18n="cliCta">
+            Launch Vigebit â†’
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span data-i18n="footerNote">Vigebit (from Latin vigÄ“re â€” "to thrive and run strong")</span>
+      <div style="display:flex;gap:16px;">
+        <a href="https://vigebit.com?ref=github-pages" target="_blank" rel="noopener noreferrer">vigebit.com</a>
+        <a href="https://vibegit.net?ref=github-pages" target="_blank" rel="noopener noreferrer">vibegit.net</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const rotateWords = ["Ship in 1 Command", "Build Locally", "Zero-Leak Secrets"];
+    const mcpCommands = {
+      antigravity: "npx vigebit ai --agent antigravity",
+      claude: "claude mcp add vigebit -- npx -y vigebit-mcp",
+      cursor: "npx vigebit ai --agent cursor",
+      cli: "npx vigebit login --web && vgit deploy"
+    };
+
+    let wordIdx = 0;
+    let activeAgent = "antigravity";
+
+    setInterval(() => {
+      wordIdx = (wordIdx + 1) % rotateWords.length;
+      document.getElementById("rotatingWord").textContent = rotateWords[wordIdx];
+    }, 2600);
+
+    document.querySelectorAll(".mcp-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        activeAgent = tab.dataset.agent;
+        document.querySelectorAll(".mcp-tab").forEach((t) => t.classList.toggle("active", t === tab));
+        document.getElementById("mcpCmd").textContent = mcpCommands[activeAgent];
+      });
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("copyBtn");
+      try {
+        await navigator.clipboard.writeText(mcpCommands[activeAgent]);
+        btn.textContent = "Copied âœ“";
+        setTimeout(() => { btn.textContent = "Copy"; }, 1500);
+      } catch {
+        btn.textContent = mcpCommands[activeAgent];
+      }
+    });
+
+    const simScenarios = {
+      nextjs: [
+        '<span class="t-cmd">$ vgit commit -m "Build Next.js standalone"</span>',
+        '<span class="t-ok">âœ“</span> Local Build OK <span class="t-dim">(.next/standalone â€¢ 18.4 MB &lt; 35 MB)</span>',
+        '<span class="t-ok">âœ“</span> Secret Scan OK <span class="t-dim">(0 leaked keys in client bundle)</span>',
+        '<span class="t-ok">âœ“</span> SQL Preflight OK <span class="t-dim">(schema.sql â€¢ 5 tables)</span>',
+        '',
+        '<span class="t-cmd">$ vgit push</span>',
+        'ðŸš€ Pushing #9acb4b4 to Vigebit Edge...',
+        '<span class="t-ok">âœ“</span> Live URL   : <span class="t-cmd">https://ai-saas-c794eb.vigebit.app</span>',
+        '<span class="t-ok">âœ“</span> Status     : ðŸŸ¢ RUNNING (HTTP 200 OK Â· 0% build CPU)'
+      ],
+      static: [
+        '<span class="t-cmd">$ vgit env set GEMINI_API_KEY="AIza..."</span>',
+        '<span class="t-ok">âœ“</span> Encrypted with AES-256-GCM â†’ stored in <span class="t-cmd">.vault</span>',
+        '<span class="t-cmd">$ vgit push</span>',
+        'ðŸš€ Uploading static bundle <span class="t-dim">(149.9 KB)</span>...',
+        '<span class="t-ok">âœ“</span> Zero-Leak Proxy active <span class="t-dim">({{GEMINI_API_KEY}} server-side)</span>',
+        '<span class="t-ok">âœ“</span> Live URL   : <span class="t-cmd">https://prompt-studio.vigebit.app</span>',
+        '<span class="t-ok">âœ“</span> Preview    : <span class="t-cmd">https://prompt-studio--p4a9c.vigebit.app</span>'
+      ],
+      sql: [
+        '<span class="t-cmd">$ vgit commit -m "Add orders table"</span>',
+        '<span class="t-ok">âœ“</span> Idempotent SQL verified <span class="t-dim">(CREATE TABLE IF NOT EXISTS)</span>',
+        '<span class="t-ok">âœ“</span> SHA-256 Migration Hash: <span class="t-dim">e3b0c442...</span>',
+        '<span class="t-cmd">$ vgit push</span>',
+        'ðŸ›¡ï¸ Creating pre-migration DB snapshot...',
+        '<span class="t-ok">âœ“</span> Schema synced: vgit_&lt;user&gt;_shop <span class="t-dim">(6 tables)</span>',
+        '<span class="t-ok">âœ“</span> 1-Click Rollback ready if needed'
+      ]
+    };
+
+    let activeSim = "nextjs";
+    let simTimer = null;
+
+    function playSimulator(mode) {
+      if (simTimer) clearInterval(simTimer);
+      const pre = document.getElementById("simTerminal");
+      const lines = simScenarios[mode];
+      let idx = 0;
+      pre.innerHTML = "";
+      simTimer = setInterval(() => {
+        idx++;
+        pre.innerHTML = lines.slice(0, idx).join("\n");
+        if (idx >= lines.length) {
+          clearInterval(simTimer);
+          simTimer = null;
+        }
+      }, 150);
+    }
+
+    document.querySelectorAll("[data-sim]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeSim = btn.dataset.sim;
+        document.querySelectorAll("[data-sim]").forEach((b) => b.classList.toggle("active", b === btn));
+        playSimulator(activeSim);
+      });
+    });
+
+    document.getElementById("runSimBtn").addEventListener("click", () => playSimulator(activeSim));
+    document.getElementById("simTerminal").innerHTML = simScenarios.nextjs.join("\n");
+
+    // Interactive Preflight & Secret Scanner
+    const presets = {
+      leaky: `// Frontend fetch (UNSAFE!)\nconst apiKey = "sk-proj-98a7bc1234567890abcdef";\nconst NEXT_PUBLIC_GEMINI_KEY = "AIzaSyD9876543210";\nconst db = "postgresql://postgres:secret123@db.host:5432/app";\n\nfetch("https://api.openai.com/v1/chat/completions", {\n  headers: { Authorization: \`Bearer \${apiKey}\` }\n});`,
+      nextjs: `// next.config.mjs\nconst nextConfig = {\n  // missing output: 'standalone'\n};\nexport const runtime = 'edge';\napp.listen(3000);`,
+      clean: `// Zero-Leak Vigebit Pattern âœ“\n// next.config.mjs: { output: 'standalone' }\nconst res = await window.VibeDB.proxy("https://api.openai.com/v1/chat/completions", {\n  method: "POST",\n  headers: { Authorization: "Bearer {{OPENAI_API_KEY}}" },\n  body: JSON.stringify({ model: "gpt-4o-mini", messages })\n});`
+    };
+
+    function runPreflightScan() {
+      const code = document.getElementById("scannerInput").value;
+      const findings = [];
+      let score = 100;
+
+      if (/sk-[a-zA-Z0-9_-]{12,}|AIza[0-9A-Za-z_-]{10,}/.test(code)) {
+        score -= 40;
+        findings.push({ ok: false, title: "Hardcoded API key detected", desc: "Move secrets out of code into .vault via vgit env set." });
+      }
+      if (/NEXT_PUBLIC_.*(KEY|SECRET|TOKEN)|VITE_.*(KEY|SECRET|TOKEN)/i.test(code)) {
+        score -= 25;
+        findings.push({ ok: false, title: "Public env secret risk", desc: "NEXT_PUBLIC_* / VITE_* bundles keys into client JS. Use VibeDB.proxy instead." });
+      }
+      if (/postgres(ql)?:\/\/[^/\s]+:[^@\s]+@/i.test(code)) {
+        score -= 25;
+        findings.push({ ok: false, title: "Exposed DATABASE_URL", desc: "Store DATABASE_URL in encrypted .vault, never in source files." });
+      }
+      if (/runtime\s*=\s*['"]edge['"]/.test(code)) {
+        score -= 15;
+        findings.push({ ok: false, title: "Edge runtime unsupported", desc: "Remove export const runtime = 'edge' for Vigebit Node standalone." });
+      }
+      if (/nextConfig/i.test(code) && !/standalone/.test(code)) {
+        score -= 15;
+        findings.push({ ok: false, title: "Missing output: 'standalone'", desc: "Add output: 'standalone' in next.config to keep artifacts under 35 MB." });
+      }
+      if (/\.listen\(\s*3000\s*\)/.test(code)) {
+        score -= 10;
+        findings.push({ ok: false, title: "Hardcoded port 3000", desc: "Read process.env.PORT || 3000 so Vigebit can bind dynamically." });
+      }
+
+      if (findings.length === 0) {
+        findings.push({ ok: true, title: "Zero-Leak check passed", desc: "No hardcoded API keys, public secret vars, or database credentials found." });
+        findings.push({ ok: true, title: "Artifact-First ready", desc: "Compatible with vgit commit + vgit push and AES-256-GCM .vault proxy." });
+      }
+
+      score = Math.max(0, score);
+      const badge = document.getElementById("scanScoreBadge");
+      badge.textContent = `Score: ${score}/100`;
+      badge.style.color = score >= 80 ? "var(--green)" : "var(--rose)";
+      badge.style.background = score >= 80 ? "rgba(31,136,61,0.12)" : "rgba(225,29,72,0.12)";
+
+      document.getElementById("scanResults").innerHTML = findings.map((f) =>
+        `<li><span style="color:${f.ok ? "var(--green)" : "var(--rose)"};font-weight:700;">${f.ok ? "âœ“" : "âœ•"}</span><span><strong>${f.title}:</strong> ${f.desc}</span></li>`
+      ).join("");
+
+      document.getElementById("scanFixCmd").textContent = score >= 80
+        ? "vgit commit -m 'verified' && vgit push"
+        : "vgit env set OPENAI_API_KEY='...' && vgit deploy";
+    }
+
+    document.querySelectorAll("[data-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-preset]").forEach((b) => b.classList.toggle("active", b === btn));
+        document.getElementById("scannerInput").value = presets[btn.dataset.preset];
+        runPreflightScan();
+      });
+    });
+
+    document.getElementById("scanBtn").addEventListener("click", runPreflightScan);
+    document.getElementById("copyFixBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("copyFixBtn");
+      const cmd = document.getElementById("scanFixCmd").textContent;
+      try {
+        await navigator.clipboard.writeText(cmd);
+        btn.textContent = "Copied âœ“";
+        setTimeout(() => { btn.textContent = "Copy"; }, 1500);
+      } catch {
+        btn.textContent = cmd;
+      }
+    });
+
+    document.getElementById("scannerInput").value = presets.leaky;
+    runPreflightScan();
+
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const isDark = document.documentElement.classList.toggle("dark");
+      document.getElementById("themeToggle").textContent = isDark ? "â˜€ï¸" : "ðŸŒ™";
+    });
+  </script>
+</body>
+</html>
+

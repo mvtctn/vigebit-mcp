@@ -1,9 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vigebit â€” Artifact-First Deploy for AI Apps</title>
+  <title>Vigebit — Artifact-First Deploy for AI Apps</title>
   <style>
     :root {
       --bg: #ffffff;
@@ -666,13 +666,13 @@
         <a href="#how-it-works">How it works</a>
         <a href="#problem-solution">Why Artifact-First</a>
         <a href="#why-vigebit">Features</a>
-        <a href="https://vigebit.com/guide?ref=github-pages" target="_blank" rel="noopener noreferrer">Docs â†—</a>
+        <a href="https://vigebit.com/guide?ref=github-pages" target="_blank" rel="noopener noreferrer">Docs ↗</a>
       </nav>
 
       <div class="nav-actions">
-        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme">ðŸŒ™</button>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme">🌙</button>
         <a class="btn-cta" href="https://vigebit.com/auth?tab=register&ref=github-pages" target="_blank" rel="noopener noreferrer">
-          Sign up free â†’
+          Sign up free →
         </a>
       </div>
     </div>
@@ -685,8 +685,8 @@
       <div class="hero-glow"></div>
       <div class="container hero-inner">
         <div class="hero-badge">
-          <span style="color:var(--blue)">âœ¦</span>
-          <span data-i18n="badge">Artifact-First Â· Zero-Leak .vault Â· VibeDB</span>
+          <span style="color:var(--blue)">✦</span>
+          <span data-i18n="badge">Artifact-First · Zero-Leak .vault · VibeDB</span>
         </div>
 
         <h1 class="hero-title">
@@ -723,10 +723,10 @@
 
         <div class="hero-links">
           <a class="primary-link" href="https://vigebit.com/auth?tab=register&ref=github-pages" target="_blank" rel="noopener noreferrer" data-i18n="signUpFree">Sign up free</a>
-          <span>Â·</span>
+          <span>·</span>
           <a class="primary-link" href="https://vigebit.com/auth?tab=login&ref=github-pages" target="_blank" rel="noopener noreferrer" data-i18n="signIn">Sign in</a>
-          <span>Â·</span>
-          <a href="https://vigebit.com/guide/mcp?ref=github-pages" target="_blank" rel="noopener noreferrer" data-i18n="guide5Steps">5-step MCP Guide â†—</a>
+          <span>·</span>
+          <a href="https://vigebit.com/guide/mcp?ref=github-pages" target="_blank" rel="noopener noreferrer" data-i18n="guide5Steps">5-step MCP Guide ↗</a>
         </div>
 
         <!-- Interactive Terminal Preview -->
@@ -737,13 +737,13 @@
                 <span class="dot r"></span>
                 <span class="dot y"></span>
                 <span class="dot g"></span>
-                <span style="margin-left:8px;">vgit-cli â€” interactive deploy simulator</span>
+                <span style="margin-left:8px;">vgit-cli — interactive deploy simulator</span>
               </div>
               <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                 <button class="mcp-tab active" data-sim="nextjs" style="padding:2px 8px;font-size:0.7rem;">Next.js</button>
                 <button class="mcp-tab" data-sim="static" style="padding:2px 8px;font-size:0.7rem;">Static + VibeDB</button>
                 <button class="mcp-tab" data-sim="sql" style="padding:2px 8px;font-size:0.7rem;">SQL Migration</button>
-                <button class="copy-btn" id="runSimBtn" type="button" style="background:#0070f3;color:#fff;border-color:#0070f3;padding:2px 10px;">â–¶ Run</button>
+                <button class="copy-btn" id="runSimBtn" type="button" style="background:#0070f3;color:#fff;border-color:#0070f3;padding:2px 10px;">▶ Run</button>
               </div>
             </div>
             <pre class="terminal-pre" id="simTerminal"></pre>
@@ -758,7 +758,7 @@
         <div class="section-head">
           <div class="eyebrow" style="color:var(--purple);">Interactive Playground</div>
           <h2 class="section-title">Test Vigebit Preflight &amp; Zero-Leak Scanner</h2>
-          <p class="section-sub">Paste any <code class="inline-code">.env</code>, <code class="inline-code">next.config</code>, or frontend fetch snippetâ€”runs 100% locally in your browser.</p>
+          <p class="section-sub">Paste any <code class="inline-code">.env</code>, <code class="inline-code">next.config</code>, or frontend fetch snippet—runs 100% locally in your browser.</p>
         </div>
 
         <div class="compare-grid">
@@ -766,15 +766,15 @@
             <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
               <span class="compare-label" style="margin:0;color:var(--text);">1. Sample or Paste Code / .env</span>
               <div style="display:flex;flex-wrap:wrap;gap:6px;">
-                <button class="mcp-tab active" data-preset="leaky" type="button">Leaky AI App âŒ</button>
+                <button class="mcp-tab active" data-preset="leaky" type="button">Leaky AI App ❌</button>
                 <button class="mcp-tab" data-preset="nextjs" type="button">Next.js Config</button>
-                <button class="mcp-tab" data-preset="clean" type="button">Zero-Leak âœ“</button>
+                <button class="mcp-tab" data-preset="clean" type="button">Zero-Leak ✓</button>
               </div>
             </div>
             <textarea id="scannerInput" rows="9" spellcheck="false" style="width:100%;border:1px solid var(--border);border-radius:10px;background:var(--bg-code);color:var(--text);font-family:var(--mono);font-size:0.8rem;padding:12px;resize:vertical;line-height:1.55;"></textarea>
             <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
-              <span style="font-size:0.76rem;color:var(--muted);">Client-side only Â· Nothing is uploaded</span>
-              <button class="btn-cta" id="scanBtn" type="button" style="border:0;cursor:pointer;">Run Preflight Check â†’</button>
+              <span style="font-size:0.76rem;color:var(--muted);">Client-side only · Nothing is uploaded</span>
+              <button class="btn-cta" id="scanBtn" type="button" style="border:0;cursor:pointer;">Run Preflight Check →</button>
             </div>
           </div>
 
@@ -808,7 +808,7 @@
         <ol class="steps-grid">
           <li class="step-card">
             <div class="step-top">
-              <div class="step-icon">ðŸ¤–</div>
+              <div class="step-icon">🤖</div>
               <span class="step-num">01</span>
             </div>
             <h3 data-i18n="how1Title">Tell your AI Agent</h3>
@@ -817,16 +817,16 @@
           </li>
           <li class="step-card">
             <div class="step-top">
-              <div class="step-icon">ðŸ”¨</div>
+              <div class="step-icon">🔨</div>
               <span class="step-num">02</span>
             </div>
             <h3 data-i18n="how2Title">Build &amp; Scan Locally</h3>
             <p data-i18n="how2Desc">Compilation runs on your machine. Secret scanner &amp; SQL Preflight verify everything before upload.</p>
-            <code class="step-code">build â†’ artifact.zip</code>
+            <code class="step-code">build → artifact.zip</code>
           </li>
           <li class="step-card">
             <div class="step-top">
-              <div class="step-icon">ðŸ”—</div>
+              <div class="step-icon">🔗</div>
               <span class="step-num">03</span>
             </div>
             <h3 data-i18n="how3Title">Live SSL &amp; Isolated DB</h3>
@@ -843,26 +843,26 @@
         <div class="section-head">
           <div class="eyebrow" style="color:var(--blue);" data-i18n="probEyebrow">The Last 15% Wall</div>
           <h2 class="section-title" data-i18n="probTitle">Why deploying AI-built apps usually breaks</h2>
-          <p class="section-sub" data-i18n="probSub">AI generates the code in minutesâ€”then deployment stalls on infrastructure.</p>
+          <p class="section-sub" data-i18n="probSub">AI generates the code in minutes—then deployment stalls on infrastructure.</p>
         </div>
 
         <div class="compare-grid">
           <div class="compare-card">
-            <div class="compare-label" style="color:var(--rose);" data-i18n="painLabel">âš  Traditional VPS / PaaS Pain</div>
+            <div class="compare-label" style="color:var(--rose);" data-i18n="painLabel">⚠ Traditional VPS / PaaS Pain</div>
             <ul class="compare-list">
-              <li><span style="color:var(--rose);font-weight:700;">âœ•</span><span><strong data-i18n="pain1T">Server OOM during build:</strong> <span data-i18n="pain1D">Running npm run build on cheap VPS freezes memory and crashes live apps.</span></span></li>
-              <li><span style="color:var(--rose);font-weight:700;">âœ•</span><span><strong data-i18n="pain2T">Broken SQL migrations:</strong> <span data-i18n="pain2D">Manual psql edits cause schema drift or accidental data loss on updates.</span></span></li>
-              <li><span style="color:var(--rose);font-weight:700;">âœ•</span><span><strong data-i18n="pain3T">Exposed API keys:</strong> <span data-i18n="pain3D">AI agents often put OpenAI/Gemini/PayOS keys into NEXT_PUBLIC_* or client JS.</span></span></li>
+              <li><span style="color:var(--rose);font-weight:700;">✕</span><span><strong data-i18n="pain1T">Server OOM during build:</strong> <span data-i18n="pain1D">Running npm run build on cheap VPS freezes memory and crashes live apps.</span></span></li>
+              <li><span style="color:var(--rose);font-weight:700;">✕</span><span><strong data-i18n="pain2T">Broken SQL migrations:</strong> <span data-i18n="pain2D">Manual psql edits cause schema drift or accidental data loss on updates.</span></span></li>
+              <li><span style="color:var(--rose);font-weight:700;">✕</span><span><strong data-i18n="pain3T">Exposed API keys:</strong> <span data-i18n="pain3D">AI agents often put OpenAI/Gemini/PayOS keys into NEXT_PUBLIC_* or client JS.</span></span></li>
             </ul>
           </div>
 
           <div class="compare-card solution">
-            <div class="compare-label" style="color:var(--blue);" data-i18n="solLabel">âœ“ The Vigebit Solution</div>
+            <div class="compare-label" style="color:var(--blue);" data-i18n="solLabel">✓ The Vigebit Solution</div>
             <ul class="compare-list">
-              <li><span style="color:var(--green);font-weight:700;">âœ“</span><span><strong data-i18n="sol1T">Artifact-First Deploy:</strong> <span data-i18n="sol1D">Build once locally with vgit commit, deploy cleanly with 0% server build CPU.</span></span></li>
-              <li><span style="color:var(--green);font-weight:700;">âœ“</span><span><strong data-i18n="sol2T">Idempotent SQL + Backup:</strong> <span data-i18n="sol2D">SHA-256 migration tracking, pre-migration snapshot, and 1-click rollback.</span></span></li>
-              <li><span style="color:var(--green);font-weight:700;">âœ“</span><span><strong data-i18n="sol3T">Zero-Leak .vault Proxy:</strong> <span data-i18n="sol3D">AES-256-GCM encrypted secrets injected server-side via {{SECRET_NAME}}.</span></span></li>
-              <li><span style="color:var(--green);font-weight:700;">âœ“</span><span><strong data-i18n="sol4T">Custom Domains &amp; Previews:</strong> <span data-i18n="sol4D">Instant *.vigebit.app SSL plus shareable commit preview links.</span></span></li>
+              <li><span style="color:var(--green);font-weight:700;">✓</span><span><strong data-i18n="sol1T">Artifact-First Deploy:</strong> <span data-i18n="sol1D">Build once locally with vgit commit, deploy cleanly with 0% server build CPU.</span></span></li>
+              <li><span style="color:var(--green);font-weight:700;">✓</span><span><strong data-i18n="sol2T">Idempotent SQL + Backup:</strong> <span data-i18n="sol2D">SHA-256 migration tracking, pre-migration snapshot, and 1-click rollback.</span></span></li>
+              <li><span style="color:var(--green);font-weight:700;">✓</span><span><strong data-i18n="sol3T">Zero-Leak .vault Proxy:</strong> <span data-i18n="sol3D">AES-256-GCM encrypted secrets injected server-side via {{SECRET_NAME}}.</span></span></li>
+              <li><span style="color:var(--green);font-weight:700;">✓</span><span><strong data-i18n="sol4T">Custom Domains &amp; Previews:</strong> <span data-i18n="sol4D">Instant *.vigebit.app SSL plus shareable commit preview links.</span></span></li>
             </ul>
           </div>
         </div>
@@ -879,42 +879,42 @@
 
         <ul class="why-grid">
           <li class="why-card">
-            <div class="why-icon">ðŸ¤–</div>
+            <div class="why-icon">🤖</div>
             <h3 data-i18n="w1T">AI-Agent Native</h3>
             <p data-i18n="w1D">Drop-in VIBEGIT.md &amp; MCP tools so your coding agent handles deploy and logs.</p>
           </li>
           <li class="why-card">
-            <div class="why-icon">âš¡</div>
+            <div class="why-icon">⚡</div>
             <h3 data-i18n="w2T">0% Build CPU</h3>
             <p data-i18n="w2D">Ship compiled Next.js standalone or static artifacts under 35 MB in seconds.</p>
           </li>
           <li class="why-card">
-            <div class="why-icon">ðŸ—„ï¸</div>
+            <div class="why-icon">🗄️</div>
             <h3 data-i18n="w3T">VibeDB &amp; Postgres</h3>
             <p data-i18n="w3D">Isolated schema per app plus instant window.VibeDB SDK for static frontends.</p>
           </li>
           <li class="why-card">
-            <div class="why-icon">ðŸ”</div>
+            <div class="why-icon">🔐</div>
             <h3 data-i18n="w4T">AES-256-GCM .vault</h3>
             <p data-i18n="w4D">Automatic secret scanner blocks leaked keys and routes APIs via Zero-Leak proxy.</p>
           </li>
           <li class="why-card">
-            <div class="why-icon">â†©ï¸</div>
+            <div class="why-icon">↩️</div>
             <h3 data-i18n="w5T">1-Click Rollback</h3>
             <p data-i18n="w5D">Every push keeps versioned artifact snapshots for instant recovery.</p>
           </li>
           <li class="why-card">
-            <div class="why-icon">ðŸ’¬</div>
+            <div class="why-icon">💬</div>
             <h3 data-i18n="w6T">Commit Previews</h3>
             <p data-i18n="w6D">Shareable preview URLs with inline guest feedback for every build.</p>
           </li>
           <li class="why-card">
-            <div class="why-icon">ðŸ§©</div>
+            <div class="why-icon">🧩</div>
             <h3 data-i18n="w7T">Starter Templates</h3>
             <p data-i18n="w7D">Scaffold production-ready Next.js, SaaS, and AI apps in one command.</p>
           </li>
           <li class="why-card">
-            <div class="why-icon">ðŸ›¡ï¸</div>
+            <div class="why-icon">🛡️</div>
             <h3 data-i18n="w8T">Preflight Doctor</h3>
             <p data-i18n="w8D">Automated pre-deploy checks catch port, runtime, and SQL issues early.</p>
           </li>
@@ -933,7 +933,7 @@
             </div>
           </div>
           <a class="btn-cta" href="https://vigebit.com?ref=github-pages" target="_blank" rel="noopener noreferrer" data-i18n="cliCta">
-            Launch Vigebit â†’
+            Launch Vigebit →
           </a>
         </div>
       </div>
@@ -942,7 +942,7 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span data-i18n="footerNote">Vigebit (from Latin vigÄ“re â€” "to thrive and run strong")</span>
+      <span data-i18n="footerNote">Vigebit (from Latin vigēre — "to thrive and run strong")</span>
       <div style="display:flex;gap:16px;">
         <a href="https://vigebit.com?ref=github-pages" target="_blank" rel="noopener noreferrer">vigebit.com</a>
         <a href="https://vibegit.net?ref=github-pages" target="_blank" rel="noopener noreferrer">vibegit.net</a>
@@ -979,7 +979,7 @@
       const btn = document.getElementById("copyBtn");
       try {
         await navigator.clipboard.writeText(mcpCommands[activeAgent]);
-        btn.textContent = "Copied âœ“";
+        btn.textContent = "Copied ✓";
         setTimeout(() => { btn.textContent = "Copy"; }, 1500);
       } catch {
         btn.textContent = mcpCommands[activeAgent];
@@ -989,32 +989,32 @@
     const simScenarios = {
       nextjs: [
         '<span class="t-cmd">$ vgit commit -m "Build Next.js standalone"</span>',
-        '<span class="t-ok">âœ“</span> Local Build OK <span class="t-dim">(.next/standalone â€¢ 18.4 MB &lt; 35 MB)</span>',
-        '<span class="t-ok">âœ“</span> Secret Scan OK <span class="t-dim">(0 leaked keys in client bundle)</span>',
-        '<span class="t-ok">âœ“</span> SQL Preflight OK <span class="t-dim">(schema.sql â€¢ 5 tables)</span>',
+        '<span class="t-ok">✓</span> Local Build OK <span class="t-dim">(.next/standalone • 18.4 MB &lt; 35 MB)</span>',
+        '<span class="t-ok">✓</span> Secret Scan OK <span class="t-dim">(0 leaked keys in client bundle)</span>',
+        '<span class="t-ok">✓</span> SQL Preflight OK <span class="t-dim">(schema.sql • 5 tables)</span>',
         '',
         '<span class="t-cmd">$ vgit push</span>',
-        'ðŸš€ Pushing #9acb4b4 to Vigebit Edge...',
-        '<span class="t-ok">âœ“</span> Live URL   : <span class="t-cmd">https://ai-saas-c794eb.vigebit.app</span>',
-        '<span class="t-ok">âœ“</span> Status     : ðŸŸ¢ RUNNING (HTTP 200 OK Â· 0% build CPU)'
+        '🚀 Pushing #9acb4b4 to Vigebit Edge...',
+        '<span class="t-ok">✓</span> Live URL   : <span class="t-cmd">https://ai-saas-c794eb.vigebit.app</span>',
+        '<span class="t-ok">✓</span> Status     : 🟢 RUNNING (HTTP 200 OK · 0% build CPU)'
       ],
       static: [
         '<span class="t-cmd">$ vgit env set GEMINI_API_KEY="AIza..."</span>',
-        '<span class="t-ok">âœ“</span> Encrypted with AES-256-GCM â†’ stored in <span class="t-cmd">.vault</span>',
+        '<span class="t-ok">✓</span> Encrypted with AES-256-GCM → stored in <span class="t-cmd">.vault</span>',
         '<span class="t-cmd">$ vgit push</span>',
-        'ðŸš€ Uploading static bundle <span class="t-dim">(149.9 KB)</span>...',
-        '<span class="t-ok">âœ“</span> Zero-Leak Proxy active <span class="t-dim">({{GEMINI_API_KEY}} server-side)</span>',
-        '<span class="t-ok">âœ“</span> Live URL   : <span class="t-cmd">https://prompt-studio.vigebit.app</span>',
-        '<span class="t-ok">âœ“</span> Preview    : <span class="t-cmd">https://prompt-studio--p4a9c.vigebit.app</span>'
+        '🚀 Uploading static bundle <span class="t-dim">(149.9 KB)</span>...',
+        '<span class="t-ok">✓</span> Zero-Leak Proxy active <span class="t-dim">({{GEMINI_API_KEY}} server-side)</span>',
+        '<span class="t-ok">✓</span> Live URL   : <span class="t-cmd">https://prompt-studio.vigebit.app</span>',
+        '<span class="t-ok">✓</span> Preview    : <span class="t-cmd">https://prompt-studio--p4a9c.vigebit.app</span>'
       ],
       sql: [
         '<span class="t-cmd">$ vgit commit -m "Add orders table"</span>',
-        '<span class="t-ok">âœ“</span> Idempotent SQL verified <span class="t-dim">(CREATE TABLE IF NOT EXISTS)</span>',
-        '<span class="t-ok">âœ“</span> SHA-256 Migration Hash: <span class="t-dim">e3b0c442...</span>',
+        '<span class="t-ok">✓</span> Idempotent SQL verified <span class="t-dim">(CREATE TABLE IF NOT EXISTS)</span>',
+        '<span class="t-ok">✓</span> SHA-256 Migration Hash: <span class="t-dim">e3b0c442...</span>',
         '<span class="t-cmd">$ vgit push</span>',
-        'ðŸ›¡ï¸ Creating pre-migration DB snapshot...',
-        '<span class="t-ok">âœ“</span> Schema synced: vgit_&lt;user&gt;_shop <span class="t-dim">(6 tables)</span>',
-        '<span class="t-ok">âœ“</span> 1-Click Rollback ready if needed'
+        '🛡️ Creating pre-migration DB snapshot...',
+        '<span class="t-ok">✓</span> Schema synced: vgit_&lt;user&gt;_shop <span class="t-dim">(6 tables)</span>',
+        '<span class="t-ok">✓</span> 1-Click Rollback ready if needed'
       ]
     };
 
@@ -1052,7 +1052,7 @@
     const presets = {
       leaky: `// Frontend fetch (UNSAFE!)\nconst apiKey = "sk-proj-98a7bc1234567890abcdef";\nconst NEXT_PUBLIC_GEMINI_KEY = "AIzaSyD9876543210";\nconst db = "postgresql://postgres:secret123@db.host:5432/app";\n\nfetch("https://api.openai.com/v1/chat/completions", {\n  headers: { Authorization: \`Bearer \${apiKey}\` }\n});`,
       nextjs: `// next.config.mjs\nconst nextConfig = {\n  // missing output: 'standalone'\n};\nexport const runtime = 'edge';\napp.listen(3000);`,
-      clean: `// Zero-Leak Vigebit Pattern âœ“\n// next.config.mjs: { output: 'standalone' }\nconst res = await window.VibeDB.proxy("https://api.openai.com/v1/chat/completions", {\n  method: "POST",\n  headers: { Authorization: "Bearer {{OPENAI_API_KEY}}" },\n  body: JSON.stringify({ model: "gpt-4o-mini", messages })\n});`
+      clean: `// Zero-Leak Vigebit Pattern ✓\n// next.config.mjs: { output: 'standalone' }\nconst res = await window.VibeDB.proxy("https://api.openai.com/v1/chat/completions", {\n  method: "POST",\n  headers: { Authorization: "Bearer {{OPENAI_API_KEY}}" },\n  body: JSON.stringify({ model: "gpt-4o-mini", messages })\n});`
     };
 
     function runPreflightScan() {
@@ -1097,7 +1097,7 @@
       badge.style.background = score >= 80 ? "rgba(31,136,61,0.12)" : "rgba(225,29,72,0.12)";
 
       document.getElementById("scanResults").innerHTML = findings.map((f) =>
-        `<li><span style="color:${f.ok ? "var(--green)" : "var(--rose)"};font-weight:700;">${f.ok ? "âœ“" : "âœ•"}</span><span><strong>${f.title}:</strong> ${f.desc}</span></li>`
+        `<li><span style="color:${f.ok ? "var(--green)" : "var(--rose)"};font-weight:700;">${f.ok ? "✓" : "✕"}</span><span><strong>${f.title}:</strong> ${f.desc}</span></li>`
       ).join("");
 
       document.getElementById("scanFixCmd").textContent = score >= 80
@@ -1119,7 +1119,7 @@
       const cmd = document.getElementById("scanFixCmd").textContent;
       try {
         await navigator.clipboard.writeText(cmd);
-        btn.textContent = "Copied âœ“";
+        btn.textContent = "Copied ✓";
         setTimeout(() => { btn.textContent = "Copy"; }, 1500);
       } catch {
         btn.textContent = cmd;
@@ -1131,9 +1131,8 @@
 
     document.getElementById("themeToggle").addEventListener("click", () => {
       const isDark = document.documentElement.classList.toggle("dark");
-      document.getElementById("themeToggle").textContent = isDark ? "â˜€ï¸" : "ðŸŒ™";
+      document.getElementById("themeToggle").textContent = isDark ? "☀️" : "🌙";
     });
   </script>
 </body>
 </html>
-
